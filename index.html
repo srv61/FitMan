@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FitMan"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#060912"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>FitMan</title><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--card:#0e1626;--line:#1b2a44;--tx:#e6f1ff;--mu:#c3d2ea;--a:#00e5ff;--b:#7c4dff;--g:#00ff9d;--w:#ffb020;--r:#ff4d6d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef3fb;--card:#fff;--line:#d3deef;--tx:#0b1630;--mu:#2c3f63;--a:#008fb3;--b:#5b34d6;--g:#00a36a;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#070b14}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:500 16px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding-bottom:78px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{padding:14px 16px 4px;display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:22px;letter-spacing:2px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dt{color:var(--mu);font-size:13px}
+main{padding:8px 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 0 18px rgba(0,229,255,.05)}
+.card h3{margin:0 0 10px;font-size:14px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:1px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--a),var(--b))}
+.sm{font-size:13px;font-weight:600;color:var(--mu)}b{font-weight:700}
+button,input,textarea{font:inherit;color:var(--tx)}
+button{background:linear-gradient(135deg,var(--a),var(--b));border:0;color:#fff;padding:10px 14px;border-radius:12px;font-weight:600}
+button.g{background:var(--card);border:1px solid var(--line);color:var(--a)}
+input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px}
+textarea{min-height:60px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;color:var(--mu);font-size:12px;font-weight:700;padding:6px 0;border-radius:8px}
+nav button.on{color:var(--a)}nav span{display:block;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.ok{color:var(--g)}.lo{color:var(--w)}.hi{color:var(--r)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hide{display:none}img.p{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.ov{overflow-x:auto}
+:root{--num:"Sora",-apple-system,system-ui,sans-serif;--bg:#060912;--card:#0d1628;--line:rgba(130,165,255,.15);--a:#2de2ff;--b:#8b5cff;--g:#3dffb0}
+body{background:radial-gradient(120% 55% at 50% -8%,rgba(139,92,255,.2),transparent 62%),var(--bg);padding-bottom:108px}
+h1{font-family:var(--num);font-size:25px;font-weight:800;letter-spacing:.5px}
+header{padding:16px 18px 6px}main{padding:8px 16px}
+.card{background:linear-gradient(165deg,color-mix(in srgb,var(--card) 90%,#fff 10%),var(--card));border:1px solid var(--line);border-radius:22px;box-shadow:none;padding:16px;margin:12px 0}
+.card h3{text-transform:none;letter-spacing:0;font-size:16px;font-weight:700;color:var(--tx);font-family:var(--num)}
+.hero{border-radius:30px;padding:22px 20px;background:radial-gradient(90% 120% at 100% 0%,rgba(45,226,255,.18),transparent 60%),radial-gradient(80% 100% at 0% 100%,rgba(139,92,255,.2),transparent 60%),var(--card)}
+.big{font-family:var(--num);font-size:56px;line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin:6px 0}
+.bar{height:10px;border-radius:8px}
+button{border-radius:14px;padding:12px 16px;box-shadow:0 8px 20px -10px var(--b)}
+button.g{box-shadow:none;background:transparent}
+input,textarea{border-radius:12px;padding:11px;font-size:16px}
+input:focus,textarea:focus{outline:2px solid var(--a);outline-offset:1px}
+svg text{font-family:var(--num)}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:24px;padding:6px;background:color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+nav button{border-radius:18px;padding:8px 0;box-shadow:none;font-size:12px}
+nav button.on{background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--a)}
+td,th{padding:9px 4px}
+</style></head><body>
+<header><div style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 100 100" width="38" height="38" aria-hidden="true"><defs><linearGradient id="lgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00aae6"/><stop offset="1" stop-color="#6034d6"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#lgr)"/><path d="M28.3 71.7A28.3 28.3 0 1 1 71.7 71.7" fill="none" stroke="#fff" stroke-width="9.4" stroke-linecap="round"/><polygon points="55.2,31.3 38.6,55.5 48.6,55.5 44.7,76.2 63.5,48.3 52.2,48.3" fill="#fff"/></svg><h1>FITMAN</h1></div><div class="dt" id="dt"></div></header>
+<main id="m"></main>
+<nav id="nav"></nav>
+<script>
+const hasKey=()=>{try{return !!localStorage.getItem("fitman.key")}catch(e){return false}};
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(",")[1]);f.readAsDataURL(b)});
+async function callAI(content){let k="";try{k=localStorage.getItem("fitman.key")||""}catch(e){}if(!k)throw{code:"nokey"};
+const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:"claude-sonnet-5-5",max_tokens:1000,messages:[{role:"user",content}]})});
+if(!r.ok)throw{code:r.status==401?"badkey":"api"};const j=await r.json();return j.content.filter(x=>x.type=="text").map(x=>x.text).join("")}
+async function SM(p,o){o=o||{};const c=[];for(const b of(o.images||[]))c.push({type:"image",source:{type:"base64",media_type:"image/jpeg",data:await b64(b)}});c.push({type:"text",text:p});return{text:await callAI(c)}}
+SM.json=async(p,o)=>{const t=(await SM(p,o)).text,m=t.match(/\{[\s\S]*\}/);return JSON.parse(m[0])};SM.limits=async()=>({images:true});
+const DL={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=filename;document.body.appendChild(a);a.click();a.remove()}};
+window.claude={use:async n=>n=="sample"?SM:n=="downloads"?DL:null};
+const K="fitman.v1",TABS=[["today","◉","Bugün"],["add","＋","Ekle"],["water","💧","Su"],["rep","▤","Rapor"],["sug","✦","Öneri"],["goal","◎","Hedef"]];
+const N=[["kcal","Kalori","kcal"],["p","Protein","g"],["f","Yağ","g"],["c","Karbonhidrat","g"],["fiber","Lif","g"],["sugar","Şeker","g"],["na","Sodyum","mg"]];
+const DEF={deficit:500,kcal:2200,p:130,f:70,c:250,fiber:30,sugar:50,na:2300,water:2500};
+let S={goals:{...DEF},days:{}},tab="today",draft=null,photo=null,busy=false,tgt=null;
+try{const r=localStorage.getItem(K);if(r)S=JSON.parse(r);S.goals={...DEF,...S.goals}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const key=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const day=k=>S.days[k]||(S.days[k]={meals:[],water:0,burn:0});
+const tot=k=>{const d=S.days[k]||{meals:[]},t={kcal:0,p:0,f:0,c:0,fiber:0,sugar:0,na:0};d.meals.forEach(x=>N.forEach(n=>t[n[0]]+=+x[n[0]]||0));return t};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=v=>Math.round(v);
+const pct=(a,b)=>b?Math.min(100,a/b*100):0;
+const $=id=>document.getElementById(id);
+function nav(){$("nav").innerHTML=TABS.map(t=>`<button class="${t[0]==tab?"on":""}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join("")}
+function go(t){tab=t;render()}
+function render(){nav();$("dt").textContent=new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});$("m").innerHTML=({today:vToday,add:vAdd,water:vWater,rep:vRep,sug:vSug,goal:vGoal})[tab]();if(tab=="sug")sugShow()}
+function ring(v,max,lbl){const r=54,c=2*Math.PI*r,o=c*(1-Math.min(1,v/max));return `<svg viewBox="0 0 140 140" width="150"><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--a)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 70 70)"/><text x="70" y="68" text-anchor="middle" fill="var(--tx)" font-size="26" font-weight="700">${R(v)}</text><text x="70" y="88" text-anchor="middle" fill="var(--mu)" font-size="11">${lbl}</text></svg>`}
+function vToday(){const k=key(),t=tot(k),d=day(k),g=S.goals,cap=g.kcal,left=cap-t.kcal,bn=+d.burn||0,df=bn-t.kcal;
+let h=`<div class="card hero" style="border-color:${bn?(df>0?'var(--g)':'var(--r)'):'var(--line)'}"><h3>Kalori dengesi</h3>${bn?`<div class="big ${df>0?'ok':'hi'}">${df>0?'−':'+'}${R(Math.abs(df))} kcal</div><div style="font-weight:700">${df>0?'Kalori açığı var':'Kalori fazlası var'}</div><div class="row sm" style="margin-top:8px"><span>Harcanan ${R(bn)}</span><span>Alınan ${R(t.kcal)}</span></div><div class="bar" style="margin-top:12px"><i style="width:${pct(Math.max(df,0),g.deficit)}%"></i></div><div class="sm">Hedef açık ${g.deficit} kcal · ${df>=g.deficit?'hedefe ulaştın':R(Math.max(g.deficit-df,0))+' kcal daha açık gerekiyor'}</div><div class="sm">${df>0?'Bu açıkla yaklaşık '+R(df/7.7)+' g yağ kaybı':'Bugün kilo verme yönünde değil'} (7700 kcal ≈ 1 kg)</div>`:`<div class="sm">Aşağıdaki Harcanan kcal kutusuna Fitbit'teki günlük toplam kaloriyi yaz, açığı burada göreceksin.</div>`}</div><div class="card"><div class="row">${ring(t.kcal,cap,"kcal alındı")}<div style="flex:1"><div class="sm">Yeme hedefi</div><b style="font-size:20px">${R(cap)} kcal</b><div class="sm" style="margin-top:8px">Kalan</div><b class="${left<0?"hi":"ok"}" style="font-size:20px">${R(left)} kcal</b></div></div>
+<div class="sm" style="margin-top:12px">Bugünkü hareket (Fitbit: toplam kalori, adım, uyku)</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px"><label class="sm">Harcanan kcal<input type="number" inputmode="decimal" value="${d.burn||""}" onchange="setA('burn',this.value)"></label><label class="sm">Adım<input type="number" inputmode="numeric" value="${d.steps||""}" onchange="setA('steps',this.value)"></label><label class="sm">Uyku (saat)<input type="text" inputmode="decimal" value="${d.sleep||""}" onchange="setA('sleep',this.value)"></label></div></div>
+<div class="card"><h3>Makro ve mikro</h3>`;
+N.slice(1).forEach(n=>{const v=t[n[0]],gl=g[n[0]],rem=gl-v,lim=n[0]=="sugar"||n[0]=="na";
+h+=`<div class="row"><span>${n[1]}</span><span class="sm">${R(v)} / ${gl} ${n[2]} · <b class="${rem<0?(lim?"hi":"ok"):"lo"}">${rem<0?(lim?"+"+R(-rem)+" aştı":"hedef tamam"):R(rem)+" eksik"}</b></span></div><div class="bar"><i style="width:${pct(v,gl)}%"></i></div>`});
+h+=`</div><div class="card"><h3>Su</h3><div class="row"><b>${d.water} / ${g.water} ml</b><button class="g" onclick="go('water')">Ekle</button></div><div class="bar"><i style="width:${pct(d.water,g.water)}%"></i></div></div>`;
+h+=`<div class="card"><h3>Bugünkü öğünler</h3>${d.meals.length?d.meals.map((m,i)=>`<div class="row" style="margin:6px 0"><div><b>${esc(m.name)}</b><div class="sm">${R(m.kcal)} kcal · P ${R(m.p)} · Y ${R(m.f)} · K ${R(m.c)}</div></div><div style="display:flex;gap:6px"><button class="g" onclick="addTo(${i})">＋ Ekle</button><button class="g" onclick="del(${i})">✕</button></div></div>`).join(""):'<div class="sm">Henüz öğün yok. Ekle sekmesinden fotoğraf çek.</div>'}</div>`;return h}
+function saveKey(){try{localStorage.setItem("fitman.key",$("ak").value.trim())}catch(e){}render()}
+function setA(f,v){day(key())[f]=+String(v).replace(",",".")||0;save();render()}
+function addTo(i){tgt=i;draft=null;photo=null;go("add")}
+function del(i){day(key()).meals.splice(i,1);save();render()}
+function vAdd(){let h=`<div class="card"><h3>${tgt!=null&&day(key()).meals[tgt]?"Şu öğüne eklenecek: "+esc(day(key()).meals[tgt].name):"Öğün ekle"}</h3>${tgt!=null?'<button class="g" onclick="tgt=null;render()" style="margin-bottom:8px">Vazgeç, yeni öğün olsun</button>':""}<input type="file" id="ph" accept="image/*" capture="environment" class="hide" onchange="pick(this)"><button onclick="$('ph').click()" style="width:100%">📷 Fotoğraf çek / seç</button><div id="pv" style="margin-top:8px">${photo?'<img class="p" src="'+photo.url+'">':""}</div><textarea id="tx" placeholder="İsteğe bağlı açıklama: örn. 2 dilim tam buğday ekmeği, 1 yumurta, 30 g beyaz peynir"></textarea><button onclick="analyze()" style="width:100%;margin-top:8px" ${busy?"disabled":""}>${busy?"Analiz ediliyor…":"Analiz et"}</button><div class="sm" id="er"></div></div>`;
+if(draft)h+=`<div class="card"><h3>Sonuç (düzenleyebilirsin)</h3><input id="dn" value="${esc(draft.name)}"><div class="grid" style="margin-top:8px">${N.map(n=>`<label class="sm">${n[1]} (${n[2]})<input type="number" id="d_${n[0]}" value="${R(draft[n[0]]||0)}"></label>`).join("")}</div><button onclick="saveMeal()" style="width:100%;margin-top:10px">${tgt!=null?"Öğüne ekle":"Güne ekle"}</button></div>`;return h}
+function pick(el){const f=el.files[0];if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,1024/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{photo={blob:b,url:c.toDataURL("image/jpeg",.6)};render()},"image/jpeg",.8)};img.src=URL.createObjectURL(f)}
+async function analyze(){const tx=$("tx").value.trim();if(!photo&&!tx){$("er").textContent="Fotoğraf veya açıklama gir.";return}
+busy=true;const keep=tx;render();$("tx").value=keep;
+try{const sm=await claude.use("sample");if(!sm)throw{code:"na"};const o={};if(photo&&(await sm.limits()).images)o.images=[photo.blob];o.cache=false;
+const p=`Bir beslenme uzmanısın. ${photo?"Ekteki yemek fotoğrafını":"Aşağıdaki tarifi"} analiz et. Kullanıcı açıklaması: "${keep||"yok"}". Porsiyonu tahmin et. SADECE şu JSON'u döndür: {"name":"kısa Türkçe ad","kcal":sayı,"p":protein g,"f":yağ g,"c":karbonhidrat g,"fiber":lif g,"sugar":şeker g,"na":sodyum mg}`;
+const r=await sm.json(p,o);draft=r;}catch(e){draft=null;$("er")&&0;busy=false;render();$("er").textContent=e.code=="nokey"?"Önce Hedef sekmesinden Claude API anahtarını gir.":e.code=="badkey"?"API anahtarı geçersiz görünüyor.":e.code=="not_granted"?"İzin verilmedi.":e.code=="rate_limited"?"Çok sık denedin, biraz bekle.":"Analiz yapılamadı, tekrar dene.";return}
+busy=false;render()}
+function saveMeal(){const m={name:$("dn").value||"Öğün",t:Date.now()};N.forEach(n=>m[n[0]]=+$("d_"+n[0]).value||0);const L=day(key()).meals;if(tgt!=null&&L[tgt]){const e=L[tgt];N.forEach(n=>e[n[0]]=(+e[n[0]]||0)+m[n[0]]);e.name+=" + "+m.name}else L.push(m);tgt=null;save();draft=null;photo=null;go("today")}
+function vWater(){const d=day(key()),g=S.goals.water;return `<div class="card" style="text-align:center"><h3>Su takibi</h3><div style="font-size:34px;font-weight:700;color:var(--a)">${d.water} <span class="sm">/ ${g} ml</span></div><div class="bar"><i style="width:${pct(d.water,g)}%"></i></div><div class="grid">${[200,330,500,750].map(v=>`<button onclick="addW(${v})">+${v} ml</button>`).join("")}</div><div class="row" style="margin-top:12px"><input id="cw" placeholder="Kendin yaz: 400 veya 1,5 l"><button onclick="addCW()">Ekle</button></div><button class="g" style="margin-top:10px" onclick="addW(-200)">−200 ml geri al</button></div>`}
+function addCW(){const s=$("cw").value.toLowerCase().replace(",",".");let v=parseFloat(s);if(!v)return;if(/(^|[^m])l/.test(s.replace(/[0-9. ]/g,""))&&!/ml/.test(s)&&v<20)v*=1000;addW(Math.round(v))}
+function addW(v){const d=day(key());d.water=Math.max(0,d.water+v);save();render()}
+function lastDays(n){const a=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);a.push(key(d))}return a}
+function bars(ks,gl){const mx=Math.max(gl,...ks.map(k=>tot(k).kcal),1),w=300/ks.length;return `<svg viewBox="0 0 300 130" width="100%">${ks.map((k,i)=>{const v=tot(k).kcal,h=v/mx*100;return `<rect x="${i*w+3}" y="${110-h}" width="${w-6}" height="${h}" rx="3" fill="${v>gl*1.1?"var(--r)":"var(--a)"}" opacity=".85"/><text x="${i*w+w/2}" y="124" font-size="${ks.length>10?6:9}" fill="var(--mu)" text-anchor="middle">${+k.slice(8)}</text>`}).join("")}<line x1="0" x2="300" y1="${110-gl/mx*100}" y2="${110-gl/mx*100}" stroke="var(--g)" stroke-dasharray="4"/></svg>`}
+function avg(n){const ks=lastDays(n).filter(k=>S.days[k]&&S.days[k].meals.length);if(!ks.length)return null;const a={kcal:0,water:0,steps:0,sleep:0,burn:0,def:0,dn:0};ks.forEach(k=>{const d=S.days[k];if(d.burn){a.def+=d.burn-tot(k).kcal;a.dn++}a.kcal+=tot(k).kcal;a.water+=d.water;a.steps+=d.steps||0;a.sleep+=d.sleep||0;a.burn+=d.burn||0});const c=ks.length;return{kcal:a.kcal/c,water:a.water/c,steps:a.steps/c,sleep:a.sleep/c,burn:a.burn/c,def:a.def,dn:a.dn,n:c}}
+function vRep(){const k=key(),t=tot(k),g=S.goals,d=day(k);let h=`<div class="card"><h3>Gün sonu özeti</h3><table><tr><th></th><th>Alınan</th><th>Hedef</th><th>%</th></tr>${N.map(n=>{const p=g[n[0]]?t[n[0]]/g[n[0]]*100:0,lim=n[0]=="sugar"||n[0]=="na",c=lim?(p>100?"hi":"ok"):(p>=90?"ok":"lo");return `<tr><td>${n[1]}</td><td>${R(t[n[0]])}</td><td>${g[n[0]]}</td><td class="${c}">${R(p)}</td></tr>`}).join("")}<tr><td>Su (ml)</td><td>${d.water}</td><td>${g.water}</td><td class="${d.water>=g.water?"ok":"lo"}">${R(d.water/g.water*100)}</td></tr><tr><td>Harcanan kcal</td><td>${R(d.burn||0)}</td><td></td><td></td></tr><tr><td>Kalori açığı</td><td class="${(d.burn||0)-t.kcal>0?'ok':'hi'}">${d.burn?R(d.burn-t.kcal):'-'}</td><td></td><td></td></tr><tr><td>Adım</td><td>${R(d.steps||0)}</td><td></td><td></td></tr><tr><td>Uyku (saat)</td><td>${d.sleep||0}</td><td></td><td></td></tr></table></div><div class="card"><h3>Günün yorumu</h3><button style="width:100%" onclick="comment()" ${busy?"disabled":""}>${busy?"Yorumlanıyor…":"Günümü yorumla"}</button><div style="margin-top:10px">${cmTxt}</div></div>`;
+h+=`<div class="card"><h3>Son 7 gün · kalori</h3>${bars(lastDays(7),g.kcal)}</div><div class="card"><h3>Son 30 gün · kalori</h3>${bars(lastDays(30),g.kcal)}</div>`;
+[[7,"Haftalık"],[30,"Aylık"]].forEach(x=>{const a=avg(x[0]);h+=`<div class="card"><h3>${x[1]} ortalama</h3>${a?`<div class="row"><span>Kalori</span><b>${R(a.kcal)} / ${g.kcal} <span class="sm">(${R(a.kcal/g.kcal*100)}%)</span></b></div><div class="row"><span>Su</span><b>${R(a.water)} / ${g.water} ml</b></div><div class="row"><span>Adım</span><b>${R(a.steps)}</b></div><div class="row"><span>Harcanan (ort.)</span><b>${R(a.burn)} kcal</b></div><div class="row"><span>Toplam açık (${a.dn} gün)</span><b class="${a.def>0?'ok':'hi'}">${R(a.def)} kcal ≈ ${(a.def/7700).toFixed(2)} kg</b></div><div class="row"><span>Uyku</span><b>${a.sleep.toFixed(1)} sa</b></div><div class="sm">${a.n} gün veri</div>`:'<div class="sm">Veri yok</div>'}</div>`});return h}
+let sugTxt="",cmTxt="";
+async function comment(){const k=key(),t=tot(k),d=day(k),g=S.goals,w=avg(7);busy=true;render();
+try{const sm=await claude.use("sample");if(!sm)throw{};const x=`Sen destekleyici bir beslenme ve aktivite koçusun. Kullanıcının bugünü: alınan ${R(t.kcal)} kcal (hedef ${g.kcal}), protein ${R(t.p)}/${g.p} g, yağ ${R(t.f)}/${g.f}, karbonhidrat ${R(t.c)}/${g.c}, lif ${R(t.fiber)}/${g.fiber}, şeker ${R(t.sugar)}/${g.sugar}, sodyum ${R(t.na)}/${g.na} mg, su ${d.water}/${g.water} ml, toplam harcanan ${d.burn||0} kcal (kalori açığı ${d.burn?R(d.burn-t.kcal):'bilinmiyor'}, hedef kilo vermek), adım ${d.steps||0}, uyku ${d.sleep||0} saat. Öğünler: ${d.meals.map(m=>m.name).join(", ")||"yok"}. Son 7 gün ortalaması: ${w?R(w.kcal)+" kcal, "+R(w.steps)+" adım, "+w.sleep.toFixed(1)+" saat uyku":"veri yok"}. Türkçe, kısa ve net yaz: 1) Genel durum, 2) İyi giden, 3) Eksik veya fazla olan, 4) Yarın için 2 somut öneri. Tıbbi tavsiye verme, tahminlerin yaklaşık olduğunu unutma.`;
+const r=await sm(x,{cache:false});cmTxt=esc(r.text).replace(/\n/g,"<br>")}catch(e){cmTxt='<div class="sm">Yorum üretilemedi. Hedef sekmesinde API anahtarı kayıtlı mı?</div>'}
+busy=false;render()}
+async function exportD(){const s=JSON.stringify(S);try{const dl=await claude.use("downloads");if(!dl)throw{};await dl.save({filename:"fitman-yedek-"+key()+".json",data:s})}catch(e){const t=$("bk");t.value=s;t.classList.remove("hide");t.select();$("bm").textContent="İndirilemedi. Kutudaki metni kopyalayıp Notlar'a yapıştırabilirsin."}}
+function importD(el){const f=el.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o.days||!o.goals)throw 0;S=o;S.goals={...DEF,...S.goals};save();$("bm").textContent="Yedek yüklendi.";render()}catch(e){$("bm").textContent="Dosya okunamadı."}})}
+function vSug(){return `<div class="card"><h3>Öğün önerileri</h3><div class="sm">Eksik kalan değerlere göre, daha önce yediğin besinlerle öneri üretir.</div><button style="width:100%;margin-top:10px" onclick="suggest()" ${busy?"disabled":""}>${busy?"Hazırlanıyor…":"Öneri üret"}</button><div id="sg" style="margin-top:10px"></div></div>`}
+function sugShow(){if(sugTxt)$("sg").innerHTML=sugTxt}
+async function suggest(){const k=key(),t=tot(k),g=S.goals,names=new Set();Object.values(S.days).forEach(d=>d.meals.forEach(m=>names.add(m.name)));
+const miss=N.map(n=>`${n[1]}: ${R(g[n[0]]-t[n[0]])} ${n[2]} kalan`).join(", ");
+busy=true;render();
+try{const sm=await claude.use("sample");if(!sm)throw{};const r=await sm.json(`Kullanıcının bugünkü eksikleri: ${miss}. Sık yediği besinler: ${[...names].slice(0,30).join(", ")||"bilinmiyor (Türk mutfağından basit öneriler ver)"}. Eksikleri kapatacak 3 kısa öğün/atıştırmalık öner, mümkünse sık yediği besinlerden. SADECE JSON: {"oneriler":[{"ad":"","icerik":"","kcal":0,"p":0}]}`,{cache:false});
+sugTxt=(r.oneriler||[]).map(o=>`<div style="margin:10px 0;padding-bottom:8px;border-bottom:1px solid var(--line)"><b>${esc(o.ad)}</b><div class="sm">${esc(o.icerik)}</div><div class="sm">≈ ${esc(o.kcal)} kcal · ${esc(o.p)} g protein</div></div>`).join("")}catch(e){sugTxt='<div class="sm">Öneri üretilemedi. Hedef sekmesinde API anahtarı kayıtlı mı?</div>'}
+busy=false;render()}
+function vGoal(){const g=S.goals;return `<div class="card"><h3>Günlük hedefler</h3><div class="grid">${N.map(n=>`<label class="sm">${n[1]} (${n[2]})<input type="number" value="${g[n[0]]}" onchange="S.goals.${n[0]}=+this.value;save()"></label>`).join("")}<label class="sm">Hedef günlük açık (kcal)<input type="number" value="${g.deficit}" onchange="S.goals.deficit=+this.value;save()"></label><label class="sm">Su (ml)<input type="number" value="${g.water}" onchange="S.goals.water=+this.value;save()"></label></div><div class="sm" style="margin:10px 0">Veriler bu telefonda, bu sayfanın tarayıcısında saklanır. Düzenli yedek al.</div></div><div class="card"><h3>Claude bağlantısı</h3><div class="sm">Fotoğraf analizi, yorum ve öneri için kendi API anahtarın gerekir. Anahtar yalnızca bu telefonda saklanır.</div><input type="password" id="ak" placeholder="sk-ant-..." style="margin-top:8px"><div class="row" style="margin-top:8px"><span class="sm">${hasKey()?"✓ Anahtar kayıtlı":"Anahtar girilmedi"}</span><button onclick="saveKey()">Kaydet</button></div></div><div class="card"><h3>Yedek</h3><div class="grid"><button onclick="exportD()">Yedek al</button><button class="g" onclick="$('bf').click()">Yedek yükle</button></div><input type="file" id="bf" accept=".json,application/json" class="hide" onchange="importD(this)"><textarea id="bk" class="hide" style="margin-top:8px"></textarea><div class="sm" id="bm" style="margin-top:8px"></div></div>`}
+render();
+try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+</script></body></html>
